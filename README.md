@@ -7,8 +7,6 @@
 
 A customer-facing online store built with React 19, TypeScript, Vite 6 and Tailwind CSS v4. It covers the full shopping flow of an e-commerce front end: browsing a catalog with filters, reading product pages with variations and reviews, managing a cart with coupons, completing a multi-step checkout and reviewing orders in a customer account area. All content is mock data in TypeScript files, so the project runs without a backend.
 
-Live preview: https://template.dev.br/preview/ecommerce-react/
-
 ## Views included
 
 17 route-level pages, each lazy loaded as its own chunk:
@@ -103,11 +101,14 @@ Interface strings live in `src/i18n/locales/` (pt-BR, en, es). The active langua
 
 ## Other stacks
 
-This storefront is part of a template catalog where each vertical exists in several stacks (HTML, React, Vue 3, Angular, Laravel). The other e-commerce versions and the other verticals are listed at https://template.dev.br.
+This template also exists in 4 other stacks, with the same screens and visual identity. All of them are free:
 
-## Support this project
+- Vue 3: https://github.com/danilo62x/ecommerce-vue3
+- Angular 19: https://github.com/danilo62x/ecommerce-angular
+- Laravel 11: https://github.com/danilo62x/ecommerce-laravel
+- Static HTML: https://github.com/danilo62x/ecommerce-html
 
-This template is free to use. If it saved you some time, you can support the project with a donation at https://template.dev.br/doar?template=ecommerce-react.
+More free templates (admin dashboards, vertical systems and Flutter apps): https://github.com/danilo62x?tab=repositories
 
 ## License
 

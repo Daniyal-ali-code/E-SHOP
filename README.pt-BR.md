@@ -7,8 +7,6 @@
 
 Uma loja online voltada ao cliente final, construída com React 19, TypeScript, Vite 6 e Tailwind CSS v4. Ela cobre o fluxo completo de compra de um front-end de e-commerce: navegação no catálogo com filtros, páginas de produto com variações e avaliações, carrinho com cupom, checkout multi-step e área de conta do cliente para acompanhar pedidos. Todo o conteúdo é dado mockado em arquivos TypeScript, então o projeto roda sem backend.
 
-Preview ao vivo: https://template.dev.br/preview/ecommerce-react/
-
 ## Views incluídas
 
 17 páginas de rota, cada uma carregada de forma lazy como um chunk próprio:
@@ -103,11 +101,14 @@ O `vite-plugin-pwa` gera um service worker (auto update) e um web manifest, ent�
 
 ## Outras stacks
 
-Esta loja faz parte de um catálogo de templates em que cada vertical existe em várias stacks (HTML, React, Vue 3, Angular, Laravel). As outras versões de e-commerce e os demais verticais estão em https://template.dev.br.
+Este template também existe em outras 4 tecnologias, com as mesmas telas e a mesma identidade visual. Todas são gratuitas:
 
-## Apoie este projeto
+- Vue 3: https://github.com/danilo62x/ecommerce-vue3
+- Angular 19: https://github.com/danilo62x/ecommerce-angular
+- Laravel 11: https://github.com/danilo62x/ecommerce-laravel
+- HTML estático: https://github.com/danilo62x/ecommerce-html
 
-Este template é gratuito. Se ele economizou seu tempo, você pode apoiar o projeto com uma doação em https://template.dev.br/doar?template=ecommerce-react.
+Mais templates gratuitos (painéis admin, sistemas por segmento e apps Flutter): https://github.com/danilo62x?tab=repositories
 
 ## Licença
 
