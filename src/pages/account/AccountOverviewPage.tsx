@@ -14,9 +14,9 @@ export default function AccountOverviewPage() {
   const wishCount = useWishlistStore((s) => s.ids.length)
 
   const stats = [
-    { icon: 'package', label: 'account.stats.orders', value: orders.length, to: '/conta/pedidos' },
-    { icon: 'heart', label: 'account.stats.wishlist', value: wishCount, to: '/conta/favoritos' },
-    { icon: 'map-pin', label: 'account.stats.addresses', value: user?.addresses.length ?? 0, to: '/conta/enderecos' },
+    { icon: 'package', label: 'account.stats.orders', value: orders.length, to: '/account/orders' },
+    { icon: 'heart', label: 'account.stats.wishlist', value: wishCount, to: '/account/wishlist' },
+    { icon: 'map-pin', label: 'account.stats.addresses', value: user?.addresses.length ?? 0, to: '/account/addresses' },
   ]
 
   return (
@@ -47,7 +47,7 @@ export default function AccountOverviewPage() {
       <div className="surface-card rounded-2xl border p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="font-semibold text-heading">{t('account.recentOrders')}</h3>
-          <Link to="/conta/pedidos" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+          <Link to="/account/orders" className="text-sm font-medium text-brand-600 hover:text-brand-700">
             {t('common.viewAll')}
           </Link>
         </div>

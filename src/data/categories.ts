@@ -1,20 +1,24 @@
-import type { Category } from './types'
+﻿import type { Category } from './types'
 
-/**
- * Categories. The `name`/`description` here are Portuguese fallbacks; the UI
- * prefers i18n keys `categories.<slug>.name` / `categories.<slug>.desc` so the
- * label localizes. A converter to another framework should mirror this: data
- * is canonical, display strings come from the i18n bundle.
- */
 export const categories: Category[] = [
-  { id: 1, slug: 'eletronicos', name: 'Eletrônicos', icon: 'package', description: 'Gadgets e dispositivos' },
-  { id: 2, slug: 'moda', name: 'Moda', icon: 'tag', description: 'Roupas e acessórios' },
-  { id: 3, slug: 'casa', name: 'Casa & Decoração', icon: 'home', description: 'Tudo para o seu lar' },
-  { id: 4, slug: 'esportes', name: 'Esportes', icon: 'zap', description: 'Fitness e ar livre' },
-  { id: 5, slug: 'beleza', name: 'Beleza', icon: 'star', description: 'Cuidados e cosméticos' },
-  { id: 6, slug: 'acessorios', name: 'Acessórios', icon: 'gift', description: 'Complementos e mais' },
+  { id: 1, slug: 'electronics', name: 'Electronics', icon: 'package', description: 'Gadgets and electronic devices' },
+  { id: 2, slug: 'fashion', name: 'Fashion', icon: 'tag', description: 'Clothing and everyday style' },
+  { id: 3, slug: 'home-living', name: 'Home & Living', icon: 'home', description: 'Essentials for your home' },
+  { id: 4, slug: 'sports', name: 'Sports', icon: 'zap', description: 'Fitness and outdoor gear' },
+  { id: 5, slug: 'beauty', name: 'Beauty', icon: 'star', description: 'Beauty and personal care' },
+  { id: 6, slug: 'accessories', name: 'Accessories', icon: 'gift', description: 'Everyday accessories and more' },
 ]
 
+const LEGACY_CATEGORY_SLUGS: Record<string, string> = {
+  'eletronicos': 'electronics',
+  'moda': 'fashion',
+  'casa': 'home-living',
+  'esportes': 'sports',
+  'beleza': 'beauty',
+  'acessorios': 'accessories',
+}
+
 export function findCategory(slug: string): Category | undefined {
-  return categories.find((c) => c.slug === slug)
+  const canonicalSlug = LEGACY_CATEGORY_SLUGS[slug] ?? slug
+  return categories.find((c) => c.slug === canonicalSlug)
 }

@@ -1,4 +1,4 @@
-import { create } from 'zustand'
+﻿import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 export interface Address {
@@ -23,7 +23,7 @@ export interface User {
 }
 
 /** Suggested demo account shown on the login screen. Any email/password works. */
-export const DEMO_CREDENTIALS = { email: 'admin@loja.com', password: 'demo123' }
+export const DEMO_CREDENTIALS = { email: 'admin@eshop.pk', password: 'demo123' }
 
 const DEFAULT_ADDRESS: Address = {
   id: 1,
@@ -33,7 +33,7 @@ const DEFAULT_ADDRESS: Address = {
   number: '1000',
   complement: 'Apto 42',
   district: 'Centro',
-  city: 'São Paulo',
+  city: 'SÃ£o Paulo',
   state: 'SP',
   zip: '01000-000',
   isDefault: true,
@@ -114,3 +114,4 @@ export const useAuthStore = create<AuthState>()(
     { name: 'shop-auth', partialize: (s) => ({ user: s.user }) }
   )
 )
+

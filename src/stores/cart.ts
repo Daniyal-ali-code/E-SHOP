@@ -1,4 +1,4 @@
-import { create } from 'zustand'
+﻿import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 export interface CartItem {
@@ -23,11 +23,11 @@ export interface Coupon {
 /** Demo coupons. A converter should keep these visible in the cart help text. */
 export const COUPONS: Record<string, Coupon> = {
   DEMO10: { code: 'DEMO10', percent: 0.1 },
-  LOJA20: { code: 'LOJA20', percent: 0.2 },
+  ESHOP20: { code: 'ESHOP20', percent: 0.2 },
 }
 
-const FREE_SHIPPING_THRESHOLD = 299
-const FLAT_SHIPPING = 24.9
+const FREE_SHIPPING_THRESHOLD = 5000
+const FLAT_SHIPPING = 250
 
 function itemKey(productId: number, color?: string, size?: string): string {
   return [productId, color ?? '', size ?? ''].join('|')
@@ -124,3 +124,5 @@ export const useCartStore = create<CartState>()(
 )
 
 export const FREE_SHIPPING = FREE_SHIPPING_THRESHOLD
+
+

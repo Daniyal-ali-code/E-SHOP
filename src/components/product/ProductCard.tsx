@@ -55,7 +55,7 @@ export default function ProductCard({ product, layout = 'grid' }: Props) {
   if (layout === 'list') {
     return (
       <Link
-        to={`/produto/${product.slug}`}
+        to={`/product/${product.slug}`}
         className="surface-card group flex gap-4 rounded-2xl border p-4 transition hover:shadow-theme-md"
       >
         <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
@@ -90,7 +90,7 @@ export default function ProductCard({ product, layout = 'grid' }: Props) {
 
   return (
     <Link
-      to={`/produto/${product.slug}`}
+      to={`/product/${product.slug}`}
       className="surface-card group flex flex-col overflow-hidden rounded-2xl border transition hover:shadow-theme-md"
     >
       <div className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-gray-800">

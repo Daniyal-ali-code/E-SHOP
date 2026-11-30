@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore, DEMO_CREDENTIALS } from '@/stores/auth'
@@ -30,7 +30,7 @@ export default function LoginPage() {
       return
     }
     notify(t('auth.loginSuccess'))
-    navigate(params.get('redirect') || '/conta')
+    navigate(params.get('redirect') || '/account')
   }
 
   return (
@@ -43,7 +43,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="mb-6 flex flex-col items-center">
           <Link to="/" className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-theme-md">
-            <span className="text-2xl font-bold">L</span>
+            <span className="text-2xl font-bold">E</span>
           </Link>
           <h1 className="mt-5 text-title-sm font-bold text-heading">{t('auth.loginTitle')}</h1>
           <p className="mt-2 text-sm text-muted">{t('auth.loginSubtitle')}</p>
@@ -65,7 +65,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="seu@email.com"
+                  placeholder="you@example.com"
                   className="h-11 w-full rounded-lg border border-themed bg-gray-50 pl-10 pr-3 text-sm text-body outline-none focus:border-brand-300 focus-ring dark:bg-gray-900"
                 />
               </div>
@@ -85,7 +85,7 @@ export default function LoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                   className="h-11 w-full rounded-lg border border-themed bg-gray-50 pl-10 pr-10 text-sm text-body outline-none focus:border-brand-300 focus-ring dark:bg-gray-900"
                 />
                 <button
@@ -144,7 +144,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-muted">
           {t('auth.noAccount')}{' '}
-          <Link to="/registro" className="font-medium text-brand-500 hover:text-brand-600">
+          <Link to="/register" className="font-medium text-brand-500 hover:text-brand-600">
             {t('auth.registerCta')}
           </Link>
         </p>
@@ -152,3 +152,5 @@ export default function LoginPage() {
     </div>
   )
 }
+
+

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/auth'
@@ -33,7 +33,7 @@ export default function RegisterPage() {
       return
     }
     notify(t('auth.registerSuccess'))
-    navigate('/conta')
+    navigate('/account')
   }
 
   const inputCls =
@@ -44,7 +44,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
         <div className="mb-6 flex flex-col items-center">
           <Link to="/" className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-theme-md">
-            <span className="text-2xl font-bold">L</span>
+            <span className="text-2xl font-bold">E</span>
           </Link>
           <h1 className="mt-5 text-title-sm font-bold text-heading">{t('auth.registerTitle')}</h1>
           <p className="mt-2 text-sm text-muted">{t('auth.registerSubtitle')}</p>
@@ -122,3 +122,4 @@ export default function RegisterPage() {
     </div>
   )
 }
+

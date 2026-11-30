@@ -69,8 +69,8 @@ export default function ProductPage() {
       <Breadcrumb
         items={[
           { label: t('breadcrumb.home'), to: '/' },
-          { label: t('common.products'), to: '/produtos' },
-          { label: t(`categories.${product.category}.name`), to: `/categoria/${product.category}` },
+          { label: t('common.products'), to: '/products' },
+          { label: t(`categories.${product.category}.name`), to: `/category/${product.category}` },
           { label: product.name },
         ]}
       />

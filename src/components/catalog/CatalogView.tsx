@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { products as allProducts } from '@/data/products'
 import { filterProducts, sortProducts, paginate } from '@/data/query'
@@ -11,8 +11,8 @@ import EmptyState from '@/components/ui/EmptyState'
 import IconBase from '@/components/ui/IconBase'
 
 interface Props {
-  /** restrict to a single category slug (category page) */
-  fixedCategory?: string
+  /** Optional category selected from the Products URL */
+  initialCategory?: string
   /** text query (search page) */
   query?: string
   initialSort?: SortKey
@@ -20,11 +20,11 @@ interface Props {
 
 const PER_PAGE = 9
 
-export default function CatalogView({ fixedCategory, query, initialSort = 'relevance' }: Props) {
+export default function CatalogView({ initialCategory, query, initialSort = 'relevance' }: Props) {
   const { t } = useTranslation()
   const [filters, setFilters] = useState<CatalogFilterState>({
     ...defaultFilters,
-    category: fixedCategory ?? '',
+    category: initialCategory ?? '',
   })
   const [sort, setSort] = useState<SortKey>(initialSort)
   const [page, setPage] = useState(1)
@@ -34,13 +34,13 @@ export default function CatalogView({ fixedCategory, query, initialSort = 'relev
   const filtered = useMemo(() => {
     const list = filterProducts(allProducts, {
       query,
-      category: fixedCategory ?? (filters.category || undefined),
+      category: filters.category || undefined,
       brands: filters.brands,
       maxPrice: filters.maxPrice,
       minRating: filters.minRating || undefined,
     })
     return sortProducts(list, sort)
-  }, [filters, sort, fixedCategory, query])
+  }, [filters, sort, query])
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE)
   const current = Math.min(page, Math.max(1, totalPages))
@@ -56,7 +56,7 @@ export default function CatalogView({ fixedCategory, query, initialSort = 'relev
       {/* Sidebar (desktop) */}
       <aside className="hidden lg:block">
         <div className="surface-card sticky top-32 rounded-2xl border p-5">
-          <FilterSidebar filters={filters} onChange={handleFilterChange} lockCategory={!!fixedCategory} />
+          <FilterSidebar filters={filters} onChange={handleFilterChange} lockCategory={false} />
         </div>
       </aside>
 
@@ -132,10 +132,17 @@ export default function CatalogView({ fixedCategory, query, initialSort = 'relev
                 <IconBase name="x" size={20} />
               </button>
             </div>
-            <FilterSidebar filters={filters} onChange={handleFilterChange} lockCategory={!!fixedCategory} />
+            <FilterSidebar filters={filters} onChange={handleFilterChange} lockCategory={false} />
           </div>
         </div>
       )}
     </div>
   )
 }
+
+
+
+
+
+
+

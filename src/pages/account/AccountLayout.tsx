@@ -6,10 +6,10 @@ import Breadcrumb from '@/components/ui/Breadcrumb'
 import IconBase from '@/components/ui/IconBase'
 
 const LINKS = [
-  { to: '/conta', icon: 'grid', key: 'account.overview', end: true },
-  { to: '/conta/pedidos', icon: 'package', key: 'account.orders', end: false },
-  { to: '/conta/enderecos', icon: 'map-pin', key: 'account.addresses', end: false },
-  { to: '/conta/favoritos', icon: 'heart', key: 'account.wishlist', end: false },
+  { to: '/account', icon: 'grid', key: 'account.overview', end: true },
+  { to: '/account/orders', icon: 'package', key: 'account.orders', end: false },
+  { to: '/account/addresses', icon: 'map-pin', key: 'account.addresses', end: false },
+  { to: '/account/wishlist', icon: 'heart', key: 'account.wishlist', end: false },
 ]
 
 export default function AccountLayout() {

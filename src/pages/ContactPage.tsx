@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Formik, Form } from 'formik'
 import * as Yup from 'yup'
@@ -21,8 +21,8 @@ export default function ContactPage() {
   })
 
   const info = [
-    { icon: 'mail', label: t('contact.email'), value: 'contato@loja.com' },
-    { icon: 'phone', label: t('contact.phone'), value: '+55 11 4000-0000' },
+    { icon: 'mail', label: t('contact.email'), value: 'contact@eshop.pk' },
+    { icon: 'phone', label: t('contact.phone'), value: '+92 300 0000000' },
     { icon: 'map-pin', label: t('contact.address'), value: t('contact.addressValue') },
     { icon: 'clock', label: t('contact.hours'), value: t('contact.hoursValue') },
   ]
@@ -91,3 +91,5 @@ export default function ContactPage() {
     </div>
   )
 }
+
+

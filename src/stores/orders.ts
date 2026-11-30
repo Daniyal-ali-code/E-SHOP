@@ -1,4 +1,4 @@
-import { create } from 'zustand'
+﻿import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { CartItem } from './cart'
 
@@ -12,7 +12,7 @@ export interface Order {
   discount: number
   shipping: number
   total: number
-  payment: 'card' | 'pix' | 'boleto'
+  payment: 'cod' | 'bank_transfer'
   status: OrderStatus
   shippingAddress: string
 }
@@ -26,7 +26,7 @@ interface OrdersState {
 
 function genOrderId(): string {
   const n = Math.floor(100000 + Math.random() * 900000)
-  return `LJ-${n}`
+  return `ESH-${n}`
 }
 
 export const useOrdersStore = create<OrdersState>()(
@@ -40,7 +40,7 @@ export const useOrdersStore = create<OrdersState>()(
           ...order,
           id,
           createdAt: new Date().toISOString(),
-          status: order.payment === 'card' ? 'paid' : 'placed',
+          status: 'placed',
         }
         set({ orders: [full, ...get().orders], lastOrderId: id })
         return id
@@ -52,3 +52,4 @@ export const useOrdersStore = create<OrdersState>()(
     { name: 'shop-orders' }
   )
 )
+

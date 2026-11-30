@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Formik, Form } from 'formik'
@@ -11,13 +11,12 @@ import { TextField, SelectField } from '@/components/ui/FormikField'
 import IconBase from '@/components/ui/IconBase'
 import EmptyState from '@/components/ui/EmptyState'
 
-type PaymentMethod = 'card' | 'pix' | 'boleto'
+type PaymentMethod = 'cod' | 'bank_transfer'
 
 interface CheckoutValues {
   name: string
   email: string
   phone: string
-  cpf: string
   zip: string
   street: string
   number: string
@@ -27,10 +26,6 @@ interface CheckoutValues {
   state: string
   shippingMethod: 'standard' | 'express'
   payment: PaymentMethod
-  cardNumber: string
-  cardName: string
-  cardExpiry: string
-  cardCvv: string
 }
 
 const STEPS = ['identification', 'shipping', 'payment', 'review'] as const
@@ -61,7 +56,7 @@ export default function CheckoutPage() {
           title={t('cart.empty')}
           description={t('cart.emptyDesc')}
           action={
-            <Link to="/produtos" className="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white hover:bg-brand-600">
+            <Link to="/products" className="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white hover:bg-brand-600">
               {t('cart.continueShopping')}
             </Link>
           }
@@ -76,7 +71,6 @@ export default function CheckoutPage() {
       name: Yup.string().required(req).min(3, t('checkout.validation.min')),
       email: Yup.string().email(t('checkout.validation.email')).required(req),
       phone: Yup.string().required(req),
-      cpf: Yup.string().required(req),
     }),
     shipping: Yup.object({
       zip: Yup.string().required(req),
@@ -86,19 +80,7 @@ export default function CheckoutPage() {
       city: Yup.string().required(req),
       state: Yup.string().required(req),
     }),
-    payment: Yup.object({
-      payment: Yup.string().required(req),
-      cardNumber: Yup.string().when('payment', {
-        is: 'card',
-        then: (s) => s.required(req).min(13, t('checkout.validation.cardNumber')),
-      }),
-      cardName: Yup.string().when('payment', { is: 'card', then: (s) => s.required(req) }),
-      cardExpiry: Yup.string().when('payment', { is: 'card', then: (s) => s.required(req) }),
-      cardCvv: Yup.string().when('payment', {
-        is: 'card',
-        then: (s) => s.required(req).min(3, t('checkout.validation.cvv')),
-      }),
-    }),
+    payment: Yup.object({ payment: Yup.string().oneOf(['cod', 'bank_transfer']).required(req) }),
     review: Yup.object({}),
   }
 
@@ -106,7 +88,6 @@ export default function CheckoutPage() {
     name: user?.name ?? '',
     email: user?.email ?? '',
     phone: '',
-    cpf: '',
     zip: user?.addresses[0]?.zip ?? '',
     street: user?.addresses[0]?.street ?? '',
     number: user?.addresses[0]?.number ?? '',
@@ -115,11 +96,7 @@ export default function CheckoutPage() {
     city: user?.addresses[0]?.city ?? '',
     state: user?.addresses[0]?.state ?? '',
     shippingMethod: 'standard',
-    payment: 'card',
-    cardNumber: '',
-    cardName: '',
-    cardExpiry: '',
-    cardCvv: '',
+    payment: 'cod',
   }
 
   function handleSubmit(values: CheckoutValues) {
@@ -128,7 +105,7 @@ export default function CheckoutPage() {
       return
     }
     // Final step -> place order
-    const address = `${values.street}, ${values.number} - ${values.district}, ${values.city}/${values.state}`
+    const address = `${values.street}, ${values.number}, ${values.district}, ${values.city}, ${values.state}, ${values.zip}, Pakistan`
     placeOrder({
       items,
       subtotal,
@@ -139,7 +116,7 @@ export default function CheckoutPage() {
       shippingAddress: address,
     })
     clearCart()
-    navigate('/pedido/confirmado')
+    navigate('/cart?confirmed=1')
   }
 
   return (
@@ -190,7 +167,6 @@ export default function CheckoutPage() {
                     <TextField name="email" type="email" label={t('checkout.identification.email')} />
                     <TextField name="phone" label={t('checkout.identification.phone')} />
                   </div>
-                  <TextField name="cpf" label={t('checkout.identification.cpf')} />
                 </div>
               )}
 
@@ -238,63 +214,48 @@ export default function CheckoutPage() {
                   </div>
                 </div>
               )}
-
               {step === 'payment' && (
                 <div className="space-y-4">
-                  <h2 className="text-lg font-semibold text-heading">{t('checkout.payment.title')}</h2>
-                  <div className="grid grid-cols-3 gap-2">
-                    {(['card', 'pix', 'boleto'] as PaymentMethod[]).map((m) => (
+                  <h2 className="text-lg font-semibold text-heading">Payment method</h2>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {([
+                      { value: 'cod', label: 'Cash on Delivery', icon: 'credit-card' },
+                      { value: 'bank_transfer', label: 'Bank Transfer (Demo)', icon: 'list' },
+                    ] as const).map((method) => (
                       <button
-                        key={m}
+                        key={method.value}
                         type="button"
-                        onClick={() => setFieldValue('payment', m)}
-                        className={`flex flex-col items-center gap-2 rounded-lg border px-3 py-4 text-sm font-medium transition ${
-                          values.payment === m
+                        onClick={() => setFieldValue('payment', method.value)}
+                        className={`flex items-center justify-center gap-3 rounded-lg border px-4 py-5 text-sm font-medium transition ${
+                          values.payment === method.value
                             ? 'border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10'
                             : 'border-themed text-body'
                         }`}
                       >
-                        <IconBase name={m === 'card' ? 'credit-card' : m === 'pix' ? 'zap' : 'list'} size={22} />
-                        {t(`checkout.payment.${m}`)}
+                        <IconBase name={method.icon} size={22} />
+                        {method.label}
                       </button>
                     ))}
                   </div>
-
-                  {values.payment === 'card' && (
-                    <div className="space-y-4 pt-2">
-                      <TextField name="cardNumber" label={t('checkout.payment.cardNumber')} placeholder="0000 0000 0000 0000" />
-                      <TextField name="cardName" label={t('checkout.payment.cardName')} />
-                      <div className="grid grid-cols-2 gap-4">
-                        <TextField name="cardExpiry" label={t('checkout.payment.cardExpiry')} placeholder="MM/AA" />
-                        <TextField name="cardCvv" label={t('checkout.payment.cardCvv')} placeholder="123" />
-                      </div>
-                    </div>
-                  )}
-                  {values.payment === 'pix' && (
-                    <p className="rounded-lg bg-blue-light-50 p-4 text-sm text-blue-light-700 dark:bg-blue-light-500/10">
-                      {t('checkout.payment.pixInfo')}
-                    </p>
-                  )}
-                  {values.payment === 'boleto' && (
-                    <p className="rounded-lg bg-warning-50 p-4 text-sm text-warning-700 dark:bg-warning-500/10">
-                      {t('checkout.payment.boletoInfo')}
-                    </p>
-                  )}
+                  <p className="rounded-lg bg-blue-light-50 p-4 text-sm text-blue-light-700 dark:bg-blue-light-500/10">
+                    {values.payment === 'cod'
+                      ? 'Pay in cash when your order is delivered. This is a frontend demonstration.'
+                      : 'This is a demonstration only. No bank details or actual payment are collected.'}
+                  </p>
                 </div>
               )}
-
               {step === 'review' && (
                 <div className="space-y-5">
                   <h2 className="text-lg font-semibold text-heading">{t('checkout.review.title')}</h2>
                   <div className="rounded-lg border border-themed p-4">
                     <p className="text-sm font-medium text-heading">{t('checkout.review.deliverTo')}</p>
                     <p className="mt-1 text-sm text-muted">
-                      {values.name} — {values.street}, {values.number}, {values.district}, {values.city}/{values.state}
+                      {values.name} â€” {values.street}, {values.number}, {values.district}, {values.city}/{values.state}
                     </p>
                   </div>
                   <div className="rounded-lg border border-themed p-4">
                     <p className="text-sm font-medium text-heading">{t('checkout.review.paymentMethod')}</p>
-                    <p className="mt-1 text-sm text-muted">{t(`checkout.payment.${values.payment}`)}</p>
+                    <p className="mt-1 text-sm text-muted">{values.payment === 'cod' ? 'Cash on Delivery' : 'Bank Transfer (Demo)'}</p>
                   </div>
                   <div className="rounded-lg border border-themed p-4">
                     <p className="mb-2 text-sm font-medium text-heading">{t('checkout.review.items')}</p>
@@ -302,7 +263,7 @@ export default function CheckoutPage() {
                       {items.map((item) => (
                         <div key={item.id} className="flex items-center justify-between text-sm">
                           <span className="text-body">
-                            {item.qty}× {item.name}
+                            {item.qty}Ã— {item.name}
                           </span>
                           <span className="text-heading">{formatPrice(item.price * item.qty, lang)}</span>
                         </div>
@@ -325,7 +286,7 @@ export default function CheckoutPage() {
                   </button>
                 ) : (
                   <Link
-                    to="/carrinho"
+                    to="/cart"
                     className="flex h-11 items-center gap-2 rounded-lg border border-themed px-5 text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800"
                   >
                     <IconBase name="arrow-left" size={16} />
@@ -352,7 +313,7 @@ export default function CheckoutPage() {
                       <img src={item.image} alt={item.name} className="h-14 w-14 rounded-lg border border-themed object-cover" />
                       <div className="flex flex-1 flex-col text-sm">
                         <span className="line-clamp-1 text-heading">{item.name}</span>
-                        <span className="text-xs text-muted">×{item.qty}</span>
+                        <span className="text-xs text-muted">Ã—{item.qty}</span>
                         <span className="mt-auto font-medium text-heading">{formatPrice(item.price * item.qty, lang)}</span>
                       </div>
                     </div>
@@ -386,3 +347,5 @@ export default function CheckoutPage() {
     </div>
   )
 }
+
+

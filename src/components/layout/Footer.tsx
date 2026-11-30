@@ -1,14 +1,9 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { categories } from '@/data/categories'
 import { useUiStore } from '@/stores/ui'
 import IconBase from '@/components/ui/IconBase'
-
-const SUPPORT_LINKS = ['footer.help', 'footer.shipping', 'footer.returns', 'footer.faq']
-const COMPANY_LINKS = ['common.about', 'footer.careers', 'footer.press', 'footer.privacy', 'footer.terms']
-const SOCIAL = ['globe', 'mail', 'users', 'star']
-const PAYMENTS = ['credit-card', 'dollar', 'gift', 'shield-check']
 
 export default function Footer() {
   const { t } = useTranslation()
@@ -18,42 +13,34 @@ export default function Footer() {
   function subscribe(e: FormEvent) {
     e.preventDefault()
     if (!email.trim()) return
-    notify(t('home.newsletterSuccess'))
+    notify('Thanks! Newsletter subscription is a frontend demo.')
     setEmail('')
   }
 
   return (
     <footer className="border-t border-themed bg-white dark:bg-gray-dark">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="col-span-2">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-lg font-bold text-white shadow-theme-md">
-                L
-              </span>
-              <span className="text-lg font-bold text-heading">{t('brand')}</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-lg font-bold text-white">E</span>
+              <span className="text-lg font-bold text-heading">E-SHOP</span>
             </div>
-            <p className="mt-4 max-w-xs text-sm text-muted">{t('footer.tagline')}</p>
-            <div className="mt-5 flex gap-2">
-              {SOCIAL.map((icon) => (
-                <a
-                  key={icon}
-                  href="#"
-                  aria-label={icon}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-themed text-muted transition hover:bg-gray-50 hover:text-brand-600 dark:hover:bg-gray-800"
-                >
-                  <IconBase name={icon} size={18} />
-                </a>
-              ))}
-            </div>
+            <p className="mt-4 max-w-xs text-sm text-muted">
+              Your destination for electronics, gadgets and everyday accessories in Pakistan.
+            </p>
+            <Link to="/contact" className="mt-4 inline-flex items-center gap-2 text-sm text-brand-600 hover:text-brand-700">
+              <IconBase name="mail" size={16} />
+              Contact us
+            </Link>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-heading">{t('footer.shop')}</h3>
+            <h3 className="text-sm font-semibold text-heading">Shop</h3>
             <ul className="mt-4 space-y-3">
-              {categories.slice(0, 5).map((c) => (
+              {categories.map((c) => (
                 <li key={c.slug}>
-                  <Link to={`/categoria/${c.slug}`} className="text-sm text-muted transition hover:text-brand-600">
+                  <Link to={`/products?category=${encodeURIComponent(c.slug)}`} className="text-sm text-muted hover:text-brand-600">
                     {t(`categories.${c.slug}.name`)}
                   </Link>
                 </li>
@@ -62,74 +49,38 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-heading">{t('footer.support')}</h3>
+            <h3 className="text-sm font-semibold text-heading">Explore</h3>
             <ul className="mt-4 space-y-3">
-              {SUPPORT_LINKS.map((key) => (
-                <li key={key}>
-                  <a href="#" className="text-sm text-muted transition hover:text-brand-600">
-                    {t(key)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-heading">{t('footer.company')}</h3>
-            <ul className="mt-4 space-y-3">
-              {COMPANY_LINKS.map((key) => (
-                <li key={key}>
-                  {key === 'common.about' ? (
-                    <Link to="/sobre" className="text-sm text-muted transition hover:text-brand-600">
-                      {t(key)}
-                    </Link>
-                  ) : (
-                    <a href="#" className="text-sm text-muted transition hover:text-brand-600">
-                      {t(key)}
-                    </a>
-                  )}
-                </li>
-              ))}
+              <li><Link to="/" className="text-sm text-muted hover:text-brand-600">Home</Link></li>
+              <li><Link to="/products" className="text-sm text-muted hover:text-brand-600">All products</Link></li>
+              <li><Link to="/cart" className="text-sm text-muted hover:text-brand-600">Shopping cart</Link></li>
+              <li><Link to="/contact" className="text-sm text-muted hover:text-brand-600">Contact</Link></li>
             </ul>
           </div>
         </div>
 
-        {/* newsletter */}
-        <div className="mt-12 grid gap-4 rounded-2xl border border-themed bg-gray-50 p-6 dark:bg-gray-900/40 md:grid-cols-2 md:items-center">
+        <div className="mt-10 grid gap-4 rounded-2xl border border-themed bg-gray-50 p-6 dark:bg-gray-900/40 md:grid-cols-2 md:items-center">
           <div>
-            <h3 className="text-base font-semibold text-heading">{t('footer.newsletterTitle')}</h3>
-            <p className="mt-1 text-sm text-muted">{t('footer.newsletterDesc')}</p>
+            <h3 className="text-base font-semibold text-heading">Stay updated</h3>
+            <p className="mt-1 text-sm text-muted">Sign up for our demo newsletter.</p>
           </div>
           <form onSubmit={subscribe} className="flex gap-2">
             <input
               type="email"
+              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={t('home.newsletterPlaceholder')}
-              className="h-11 flex-1 rounded-lg border border-themed bg-white px-4 text-sm text-body outline-none focus:border-brand-300 focus-ring dark:bg-gray-900"
+              placeholder="Enter your email"
+              className="h-11 min-w-0 flex-1 rounded-lg border border-themed bg-white px-4 text-sm text-body outline-none focus:border-brand-300 dark:bg-gray-900"
             />
-            <button
-              type="submit"
-              className="h-11 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white transition hover:bg-brand-600"
-            >
-              {t('home.newsletterCta')}
+            <button type="submit" className="h-11 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600">
+              Subscribe
             </button>
           </form>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-themed pt-6 sm:flex-row">
-          <p className="text-sm text-muted">{t('footer.rights')}</p>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted">{t('footer.payments')}:</span>
-            {PAYMENTS.map((icon) => (
-              <span
-                key={icon}
-                className="flex h-8 w-10 items-center justify-center rounded-md border border-themed text-muted"
-              >
-                <IconBase name={icon} size={16} />
-              </span>
-            ))}
-          </div>
+        <div className="mt-10 border-t border-themed pt-6 text-center">
+          <p className="text-sm text-muted">© {new Date().getFullYear()} E-SHOP. All rights reserved.</p>
         </div>
       </div>
     </footer>

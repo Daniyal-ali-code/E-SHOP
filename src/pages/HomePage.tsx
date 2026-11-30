@@ -48,14 +48,14 @@ export default function HomePage() {
             <p className="mt-5 max-w-lg text-base text-muted">{t('home.heroSubtitle')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/produtos"
+                to="/products"
                 className="flex h-12 items-center gap-2 rounded-lg bg-brand-500 px-6 text-sm font-medium text-white shadow-theme-md transition hover:bg-brand-600"
               >
                 <IconBase name="cart" size={18} />
                 {t('home.heroCta')}
               </Link>
               <Link
-                to="/produtos?sort=price-asc"
+                to="/products?sort=price-asc"
                 className="flex h-12 items-center rounded-lg border border-themed bg-white px-6 text-sm font-medium text-body transition hover:bg-gray-50 dark:bg-gray-dark dark:hover:bg-gray-800"
               >
                 {t('home.heroSecondary')}
@@ -67,7 +67,7 @@ export default function HomePage() {
               {products.slice(0, 4).map((p, i) => (
                 <Link
                   key={p.id}
-                  to={`/produto/${p.slug}`}
+                  to={`/product/${p.slug}`}
                   className={`overflow-hidden rounded-2xl border border-themed shadow-theme-md ${i % 2 ? 'mt-8' : ''}`}
                 >
                   <img
@@ -101,7 +101,7 @@ export default function HomePage() {
 
       {/* Categories */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeader title={t('home.featuredCategories')} linkTo="/produtos" linkLabel={t('common.viewAll')} />
+        <SectionHeader title={t('home.featuredCategories')} linkTo="/products" linkLabel={t('common.viewAll')} />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {categories.map((c) => (
             <CategoryCard key={c.slug} category={c} />
@@ -112,7 +112,7 @@ export default function HomePage() {
       {/* Featured products */}
       <section className="bg-white dark:bg-gray-dark">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <SectionHeader title={t('home.featuredProducts')} linkTo="/produtos" linkLabel={t('common.viewAll')} />
+          <SectionHeader title={t('home.featuredProducts')} linkTo="/products" linkLabel={t('common.viewAll')} />
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {featured.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -129,7 +129,7 @@ export default function HomePage() {
             <p className="text-sm font-semibold uppercase tracking-wide text-white/80">{t('nav.deals')}</p>
             <h2 className="mt-3 text-title-sm font-bold">{t('home.bestsellers')}</h2>
             <Link
-              to="/produtos"
+              to="/products"
               className="mt-6 inline-flex h-11 items-center rounded-lg bg-white px-6 text-sm font-medium text-brand-600 transition hover:bg-gray-100"
             >
               {t('home.heroCta')}
@@ -141,7 +141,7 @@ export default function HomePage() {
       {/* Bestsellers */}
       <section className="bg-white dark:bg-gray-dark">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <SectionHeader title={t('home.bestsellers')} linkTo="/produtos?sort=rating" linkLabel={t('common.viewAll')} />
+          <SectionHeader title={t('home.bestsellers')} linkTo="/products?sort=rating" linkLabel={t('common.viewAll')} />
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {bestsellers.map((p) => (
               <ProductCard key={p.id} product={p} />

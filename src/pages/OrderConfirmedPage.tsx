@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useOrdersStore } from '@/stores/orders'
 import { formatPrice } from '@/lib/format'
@@ -17,7 +17,7 @@ export default function OrderConfirmedPage() {
           icon="package"
           title={t('confirmation.noOrder')}
           action={
-            <Link to="/produtos" className="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white hover:bg-brand-600">
+            <Link to="/products" className="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white hover:bg-brand-600">
               {t('confirmation.keepShopping')}
             </Link>
           }
@@ -50,7 +50,7 @@ export default function OrderConfirmedPage() {
               <img src={item.image} alt={item.name} className="h-14 w-14 rounded-lg border border-themed object-cover" />
               <div className="flex-1 text-sm">
                 <p className="text-heading">{item.name}</p>
-                <p className="text-xs text-muted">×{item.qty}</p>
+                <p className="text-xs text-muted">Ã—{item.qty}</p>
               </div>
               <span className="text-sm font-medium text-heading">{formatPrice(item.price * item.qty, i18n.language)}</span>
             </div>
@@ -79,13 +79,13 @@ export default function OrderConfirmedPage() {
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link
-          to="/conta/pedidos"
+          to="/products"
           className="flex h-12 flex-1 items-center justify-center rounded-lg bg-brand-500 text-sm font-medium text-white transition hover:bg-brand-600"
         >
           {t('confirmation.viewOrder')}
         </Link>
         <Link
-          to="/produtos"
+          to="/products"
           className="flex h-12 flex-1 items-center justify-center rounded-lg border border-themed text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800"
         >
           {t('confirmation.keepShopping')}
@@ -94,3 +94,4 @@ export default function OrderConfirmedPage() {
     </div>
   )
 }
+

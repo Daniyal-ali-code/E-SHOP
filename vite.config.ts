@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+﻿import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Loja — E-commerce Template',
-        short_name: 'Loja',
-        description: 'React 19 + Tailwind 4 e-commerce storefront template',
+        name: 'E-SHOP | Online Store',
+        short_name: 'E-SHOP',
+        description: 'E-SHOP Pakistan Online Store',
         theme_color: '#465fff',
         background_color: '#ffffff',
         display: 'standalone',
@@ -50,3 +50,5 @@ export default defineConfig({
   },
   esbuild: { legalComments: 'none', drop: ['console', 'debugger'] },
 })
+
+

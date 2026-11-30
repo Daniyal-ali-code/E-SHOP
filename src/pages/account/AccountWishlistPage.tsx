@@ -20,7 +20,7 @@ export default function AccountWishlistPage() {
             title={t('account.emptyWishlist')}
             description={t('account.emptyWishlistDesc')}
             action={
-              <Link to="/produtos" className="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white hover:bg-brand-600">
+              <Link to="/products" className="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white hover:bg-brand-600">
                 {t('cart.continueShopping')}
               </Link>
             }

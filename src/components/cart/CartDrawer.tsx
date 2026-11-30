@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useCartStore } from '@/stores/cart'
@@ -74,7 +74,7 @@ export default function CartDrawer() {
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               {items.map((item) => (
                 <div key={item.id} className="flex gap-3">
-                  <Link to={`/produto/${item.slug}`} onClick={close} className="shrink-0">
+                  <Link to={`/product/${item.slug}`} onClick={close} className="shrink-0">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -84,7 +84,7 @@ export default function CartDrawer() {
                   <div className="flex flex-1 flex-col">
                     <div className="flex justify-between gap-2">
                       <Link
-                        to={`/produto/${item.slug}`}
+                        to={`/product/${item.slug}`}
                         onClick={close}
                         className="line-clamp-2 text-sm font-medium text-heading hover:text-brand-600"
                       >
@@ -101,7 +101,7 @@ export default function CartDrawer() {
                     </div>
                     {(item.color || item.size) && (
                       <p className="mt-0.5 text-xs text-muted">
-                        {[item.size, item.color].filter(Boolean).join(' · ')}
+                        {[item.size, item.color].filter(Boolean).join(' Â· ')}
                       </p>
                     )}
                     <div className="mt-auto flex items-center justify-between pt-2">
@@ -127,14 +127,14 @@ export default function CartDrawer() {
               </div>
               <div className="flex flex-col gap-2">
                 <Link
-                  to="/checkout"
+                  to="/cart?checkout=1"
                   onClick={close}
                   className="flex h-11 items-center justify-center rounded-lg bg-brand-500 text-sm font-medium text-white transition hover:bg-brand-600"
                 >
                   {t('cart.checkout')}
                 </Link>
                 <Link
-                  to="/carrinho"
+                  to="/cart"
                   onClick={close}
                   className="flex h-11 items-center justify-center rounded-lg border border-themed text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800"
                 >
@@ -148,3 +148,4 @@ export default function CartDrawer() {
     </div>
   )
 }
+

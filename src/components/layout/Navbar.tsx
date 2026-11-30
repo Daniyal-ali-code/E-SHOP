@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+﻿import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { categories } from '@/data/categories'
@@ -7,7 +7,6 @@ import { useWishlistStore } from '@/stores/wishlist'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
 import IconBase from '@/components/ui/IconBase'
-import LanguageSwitcher from '@/components/ui/LanguageSwitcher'
 
 export default function Navbar() {
   const { t } = useTranslation()
@@ -35,7 +34,7 @@ export default function Navbar() {
   function submitSearch(e: FormEvent) {
     e.preventDefault()
     const q = query.trim()
-    if (q) navigate(`/busca?q=${encodeURIComponent(q)}`)
+    if (q) navigate(`/products?q=${encodeURIComponent(q)}`)
     setMobileOpen(false)
   }
 
@@ -64,7 +63,7 @@ export default function Navbar() {
 
         <Link to="/" className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-lg font-bold text-white shadow-theme-md">
-            L
+            E
           </span>
           <span className="hidden text-lg font-bold text-heading sm:block">{t('brand')}</span>
         </Link>
@@ -95,10 +94,8 @@ export default function Navbar() {
             <IconBase name={darkMode ? 'sun' : 'moon'} size={18} />
           </button>
 
-          <LanguageSwitcher />
-
           <Link
-            to="/conta/favoritos"
+            to="/products"
             aria-label={t('common.wishlist')}
             className="relative hidden h-10 w-10 items-center justify-center rounded-full border border-themed text-body transition hover:bg-gray-50 dark:hover:bg-gray-800 sm:flex"
           >
@@ -111,7 +108,7 @@ export default function Navbar() {
           </Link>
 
           <Link
-            to={isAuth ? '/conta' : '/login'}
+            to="/contact"
             aria-label={t('common.account')}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-themed text-body transition hover:bg-gray-50 dark:hover:bg-gray-800"
           >
@@ -152,7 +149,7 @@ export default function Navbar() {
                 {categories.map((c) => (
                   <Link
                     key={c.slug}
-                    to={`/categoria/${c.slug}`}
+                    to={`/products?category=${encodeURIComponent(c.slug)}`}
                     onClick={() => setCatOpen(false)}
                     className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-body transition hover:bg-gray-50 hover:text-brand-600 dark:hover:bg-gray-800"
                   >
@@ -165,7 +162,7 @@ export default function Navbar() {
           </div>
 
           <nav className="hidden items-center gap-1 lg:flex">
-            <NavLink to="/produtos" className={navLinkClass} end>
+            <NavLink to="/products" className={navLinkClass} end>
               {({ isActive }) => (
                 <span className={`rounded-lg px-3 py-2 ${isActive ? 'text-brand-600' : 'text-body hover:text-heading'}`}>
                   {t('common.products')}
@@ -175,16 +172,16 @@ export default function Navbar() {
             {categories.slice(0, 4).map((c) => (
               <Link
                 key={c.slug}
-                to={`/categoria/${c.slug}`}
+                to={`/products?category=${encodeURIComponent(c.slug)}`}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-body transition hover:text-heading"
               >
                 {t(`categories.${c.slug}.name`)}
               </Link>
             ))}
-            <Link to="/sobre" className="rounded-lg px-3 py-2 text-sm font-medium text-body transition hover:text-heading">
+            <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium text-body transition hover:text-heading">
               {t('common.about')}
             </Link>
-            <Link to="/contato" className="rounded-lg px-3 py-2 text-sm font-medium text-body transition hover:text-heading">
+            <Link to="/contact" className="rounded-lg px-3 py-2 text-sm font-medium text-body transition hover:text-heading">
               {t('common.contact')}
             </Link>
           </nav>
@@ -210,13 +207,13 @@ export default function Navbar() {
               </div>
             </form>
             <nav className="flex flex-col gap-1">
-              <Link to="/produtos" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">
+              <Link to="/products" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">
                 {t('common.products')}
               </Link>
               {categories.map((c) => (
                 <Link
                   key={c.slug}
-                  to={`/categoria/${c.slug}`}
+                  to={`/products?category=${encodeURIComponent(c.slug)}`}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800"
                 >
@@ -224,10 +221,10 @@ export default function Navbar() {
                   {t(`categories.${c.slug}.name`)}
                 </Link>
               ))}
-              <Link to="/sobre" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">
+              <Link to="/contact" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">
                 {t('common.about')}
               </Link>
-              <Link to="/contato" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">
+              <Link to="/contact" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">
                 {t('common.contact')}
               </Link>
             </nav>
@@ -237,3 +234,11 @@ export default function Navbar() {
     </header>
   )
 }
+
+
+
+
+
+
+
+

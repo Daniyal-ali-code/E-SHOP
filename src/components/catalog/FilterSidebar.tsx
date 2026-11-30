@@ -1,7 +1,8 @@
-import { useTranslation } from 'react-i18next'
+﻿import { useTranslation } from 'react-i18next'
 import { categories } from '@/data/categories'
 import { brands, priceBounds } from '@/data/products'
 import RatingStars from '@/components/ui/RatingStars'
+import { formatPrice } from '@/lib/format'
 
 export interface CatalogFilterState {
   category: string
@@ -25,7 +26,7 @@ interface Props {
 }
 
 export default function FilterSidebar({ filters, onChange, lockCategory = false }: Props) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
 
   const toggleBrand = (brand: string) => {
     const next = filters.brands.includes(brand)
@@ -34,12 +35,7 @@ export default function FilterSidebar({ filters, onChange, lockCategory = false 
     onChange({ ...filters, brands: next })
   }
 
-  const fmt = (v: number) =>
-    new Intl.NumberFormat(i18n.language === 'pt-BR' ? 'pt-BR' : i18n.language, {
-      style: 'currency',
-      currency: i18n.language === 'en' ? 'USD' : i18n.language === 'es' ? 'EUR' : 'BRL',
-      maximumFractionDigits: 0,
-    }).format(v)
+  const fmt = (v: number) => formatPrice(v)
 
   return (
     <div className="space-y-7">
@@ -144,3 +140,4 @@ export default function FilterSidebar({ filters, onChange, lockCategory = false 
     </div>
   )
 }
+

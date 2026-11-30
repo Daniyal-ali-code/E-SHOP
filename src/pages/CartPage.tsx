@@ -1,4 +1,7 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import CheckoutPage from './CheckoutPage'
+import OrderConfirmedPage from './OrderConfirmedPage'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useCartStore, FREE_SHIPPING } from '@/stores/cart'
@@ -12,6 +15,7 @@ import IconBase from '@/components/ui/IconBase'
 export default function CartPage() {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
+  const [params] = useSearchParams()
   const notify = useUiStore((s) => s.notify)
 
   const items = useCartStore((s) => s.items)
@@ -39,6 +43,9 @@ export default function CartPage() {
 
   const remainingFree = FREE_SHIPPING - subtotal
 
+  if (params.get('confirmed') === '1') return <OrderConfirmedPage />
+  if (params.get('checkout') === '1') return <CheckoutPage />
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <Breadcrumb items={[{ label: t('breadcrumb.home'), to: '/' }, { label: t('cart.title') }]} />
@@ -51,7 +58,7 @@ export default function CartPage() {
           description={t('cart.emptyDesc')}
           action={
             <Link
-              to="/produtos"
+              to="/products"
               className="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white transition hover:bg-brand-600"
             >
               {t('cart.continueShopping')}
@@ -70,7 +77,7 @@ export default function CartPage() {
             )}
             {items.map((item) => (
               <div key={item.id} className="surface-card flex gap-4 rounded-2xl border p-4">
-                <Link to={`/produto/${item.slug}`} className="shrink-0">
+                <Link to={`/product/${item.slug}`} className="shrink-0">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -80,12 +87,12 @@ export default function CartPage() {
                 <div className="flex flex-1 flex-col">
                   <div className="flex justify-between gap-3">
                     <div>
-                      <Link to={`/produto/${item.slug}`} className="font-medium text-heading hover:text-brand-600">
+                      <Link to={`/product/${item.slug}`} className="font-medium text-heading hover:text-brand-600">
                         {item.name}
                       </Link>
                       {(item.color || item.size) && (
                         <p className="mt-1 text-xs text-muted">
-                          {[item.size, item.color].filter(Boolean).join(' · ')}
+                          {[item.size, item.color].filter(Boolean).join(' Â· ')}
                         </p>
                       )}
                     </div>
@@ -109,7 +116,7 @@ export default function CartPage() {
               </div>
             ))}
             <Link
-              to="/produtos"
+              to="/products"
               className="inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-700"
             >
               <IconBase name="arrow-left" size={16} />
@@ -174,7 +181,7 @@ export default function CartPage() {
               </div>
 
               <Link
-                to="/checkout"
+                to="/cart?checkout=1"
                 className="mt-6 flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 text-sm font-medium text-white transition hover:bg-brand-600"
               >
                 {t('cart.checkout')}
@@ -187,3 +194,7 @@ export default function CartPage() {
     </div>
   )
 }
+
+
+
+
