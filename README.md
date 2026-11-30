@@ -1,31 +1,33 @@
 # E-SHOP
 
-A responsive, Pakistan-focused e-commerce frontend built with React, TypeScript, and Tailwind CSS.
+A responsive, Pakistan-focused e-commerce storefront frontend built with React, TypeScript, and Tailwind CSS. The application demonstrates a shopping flow from product discovery through a simulated checkout, with prices displayed in Pakistani Rupees (PKR).
 
-## Overview
+## Project scope
 
-E-SHOP is a demonstration storefront where users can browse products, view product details, manage a shopping cart, and complete a simulated checkout. Prices are displayed in Pakistani Rupees (PKR).
+E-SHOP is a **frontend-only demonstration**. Product and category data are local to the application, and cart state is managed in the browser. There is no application backend, database, external product API, real order processing, or payment gateway.
 
-This is a frontend-only project. Product and category data are stored locally, while cart and interface interactions are handled in the browser. There is no application backend, database, external product API, or real payment processing.
+## Main features
+
+- Responsive storefront for desktop, tablet, and mobile layouts.
+- Product catalogue with search, category filtering, and sorting.
+- Product detail navigation.
+- Add-to-cart, remove-from-cart, and quantity controls.
+- Automatic cart total calculation.
+- Simulated checkout and order confirmation.
+- Client-side form handling and validation.
+- Localized PKR price presentation.
 
 ## Pages
 
-- **Home** — storefront landing page and featured content.
-- **Products** — product catalogue with search, category filtering, and sorting.
-- **Product Details** — individual product information.
-- **Cart** — cart management, quantity updates, and simulated checkout/order confirmation.
-- **Contact** — contact information and frontend contact form.
-- **Not Found** — fallback page for unknown routes.
-
-## Features
-
-- Responsive storefront layout for desktop, tablet, and mobile.
-- Product search, category filtering, and sorting.
-- Product detail navigation.
-- Add-to-cart and remove-from-cart actions.
-- Cart quantity controls and automatic total calculation.
-- Frontend checkout with demonstration payment options.
-- Local browser state; no real payments or sensitive payment details are collected.
+| Page | Purpose |
+|---|---|
+| Home | Storefront landing page and featured content |
+| Products | Product catalogue, search, filters, and sorting |
+| Product Details | Information for an individual product |
+| Cart | Cart contents, quantity updates, and totals |
+| Checkout | Demonstration checkout flow |
+| Contact | Contact information and frontend contact form |
+| Not Found | Fallback for unknown routes |
 
 ## Technology
 
@@ -42,42 +44,23 @@ This is a frontend-only project. Product and category data are stored locally, w
 - Node.js (LTS recommended)
 - npm
 
-Node.js and npm are used as development tools to install dependencies and run Vite. They do not provide an application backend.
+Node.js and npm are development tools used to install packages and run the Vite development server. They do not provide an application backend.
 
-## Installation and running
-
-Clone the repository:
+## Installation
 
 ```bash
 git clone https://github.com/Daniyal-ali-code/E-SHOP.git
 cd E-SHOP
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open the local URL printed in the terminal. Vite commonly uses `http://localhost:5173/`.
+Open the local address printed in the terminal. Vite commonly uses http://localhost:5173/.
 
 ## Production build
 
-Create a production build:
-
 ```bash
 npm run build
-```
-
-Preview the production build locally:
-
-```bash
 npm run preview
 ```
 
@@ -96,8 +79,20 @@ src/
 public/         Static public assets
 ```
 
-## Notes
+## Validation
 
-- All product and order content is demonstration data.
+Before submitting changes, run npm run build. This checks that Vite can compile the production frontend. Also run the application locally and manually check the catalogue, product details, search and filters, cart quantity controls, and simulated checkout.
+
+No automated test suite is documented in this repository.
+
+## Important notes
+
+- Product and order content is demonstration data.
 - Checkout does not contact a payment gateway or create a real-world order.
-- Retain the included `LICENSE` file when redistributing source material covered by its terms.
+- The contact form is part of the frontend; do not assume it sends messages to a server.
+- Do not enter real payment details or sensitive personal information.
+- A live deployment URL is not listed because one has not been verified.
+
+## License
+
+Retain the included LICENSE file when redistributing source material covered by its terms.
