@@ -59,7 +59,8 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated() {
         return get().user !== null
       },
-      // Mock auth: any non-empty email/password logs in.
+      // Demo-only authentication: no server verifies this identity or password.
+      // Do not use this browser-only mock as production authentication.
       async login(email, password) {
         await new Promise((r) => setTimeout(r, 500))
         if (!email || !password) return false
