@@ -257,6 +257,12 @@ export default function CheckoutPage() {
                     </p>
                   </div>
                   <div className="rounded-lg border border-themed p-4">
+                    <p className="text-sm font-medium text-heading">Delivery method</p>
+                    <p className="mt-1 text-sm text-muted">
+                      {values.shippingMethod === 'express' ? 'Express delivery' : 'Standard delivery'} · {formatPrice(shipping, lang)}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-themed p-4">
                     <p className="text-sm font-medium text-heading">{t('checkout.review.paymentMethod')}</p>
                     <p className="mt-1 text-sm text-muted">{values.payment === 'cod' ? 'Cash on Delivery' : 'Bank Transfer (Demo)'}</p>
                   </div>
