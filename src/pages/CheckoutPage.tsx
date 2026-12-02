@@ -40,8 +40,7 @@ export default function CheckoutPage() {
   const items = useCartStore((s) => s.items)
   const subtotal = useCartStore((s) => s.subtotal())
   const discount = useCartStore((s) => s.discount())
-  const shipping = useCartStore((s) => s.shipping())
-  const total = useCartStore((s) => s.total())
+  const calculateShipping = useCartStore((s) => s.shipping)
   const clearCart = useCartStore((s) => s.clear)
   const placeOrder = useOrdersStore((s) => s.placeOrder)
 
@@ -110,8 +109,9 @@ export default function CheckoutPage() {
       items,
       subtotal,
       discount,
-      shipping,
-      total,
+      shipping: calculateShipping(values.shippingMethod),
+      shippingMethod: values.shippingMethod,
+      total: Math.max(0, subtotal - discount + calculateShipping(values.shippingMethod)),
       payment: values.payment,
       shippingAddress: address,
     })
@@ -156,7 +156,10 @@ export default function CheckoutPage() {
         onSubmit={handleSubmit}
         validateOnMount={false}
       >
-        {({ values, setFieldValue }) => (
+        {({ values, setFieldValue }) => {
+          const shipping = calculateShipping(values.shippingMethod)
+          const total = Math.max(0, subtotal - discount + shipping)
+          return (
           <Form className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
             <div className="surface-card rounded-2xl border p-6">
               {step === 'identification' && (
@@ -342,7 +345,8 @@ export default function CheckoutPage() {
               </div>
             </div>
           </Form>
-        )}
+          )
+        }}
       </Formik>
     </div>
   )
