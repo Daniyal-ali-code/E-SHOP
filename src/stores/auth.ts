@@ -27,15 +27,15 @@ export const DEMO_CREDENTIALS = { email: 'admin@eshop.pk', password: 'demo123' }
 
 const DEFAULT_ADDRESS: Address = {
   id: 1,
-  label: 'Casa',
-  recipient: 'Cliente Demo',
-  street: 'Av. das Flores',
-  number: '1000',
-  complement: 'Apto 42',
-  district: 'Centro',
-  city: 'SÃ£o Paulo',
-  state: 'SP',
-  zip: '01000-000',
+  label: 'Home',
+  recipient: 'Demo Customer',
+  street: 'Demo Street',
+  number: '1',
+  complement: '',
+  district: 'Gulshan-e-Iqbal',
+  city: 'Karachi',
+  state: 'Sindh',
+  zip: '00000',
   isDefault: true,
 }
 
