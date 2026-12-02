@@ -47,7 +47,7 @@ interface CartState {
   count: () => number
   subtotal: () => number
   discount: () => number
-  shipping: () => number
+  shipping: (method?: 'standard' | 'express') => number
   total: () => number
 }
 
@@ -107,7 +107,8 @@ export const useCartStore = create<CartState>()(
         const c = get().coupon
         return c ? get().subtotal() * c.percent : 0
       },
-      shipping() {
+      shipping(method = 'standard') {
+        if (method === 'express') return 500
         const sub = get().subtotal()
         if (sub === 0 || sub >= FREE_SHIPPING_THRESHOLD) return 0
         return FLAT_SHIPPING
