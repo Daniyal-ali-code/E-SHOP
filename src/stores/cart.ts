@@ -28,6 +28,7 @@ export const COUPONS: Record<string, Coupon> = {
 
 const FREE_SHIPPING_THRESHOLD = 5000
 const FLAT_SHIPPING = 250
+const EXPRESS_SHIPPING = 500
 
 function itemKey(productId: number, color?: string, size?: string): string {
   return [productId, color ?? '', size ?? ''].join('|')
@@ -108,7 +109,7 @@ export const useCartStore = create<CartState>()(
         return c ? get().subtotal() * c.percent : 0
       },
       shipping(method = 'standard') {
-        if (method === 'express') return 500
+        if (method === 'express') return EXPRESS_SHIPPING
         const sub = get().subtotal()
         if (sub === 0 || sub >= FREE_SHIPPING_THRESHOLD) return 0
         return FLAT_SHIPPING
