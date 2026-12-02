@@ -11,6 +11,7 @@ export interface Order {
   subtotal: number
   discount: number
   shipping: number
+  shippingMethod: 'standard' | 'express'
   total: number
   payment: 'cod' | 'bank_transfer'
   status: OrderStatus
