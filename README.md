@@ -51,9 +51,11 @@ Node.js and npm are development tools used to install packages and run the Vite 
 ```bash
 git clone https://github.com/Daniyal-ali-code/E-SHOP.git
 cd E-SHOP
-npm install
+npm ci
 npm run dev
 ```
+
+Because the repository includes `package-lock.json`, `npm ci` installs the locked dependency versions without rewriting the lockfile. If you intentionally change dependencies, use `npm install` and commit the resulting lockfile update.
 
 Open the local address printed in the terminal. Vite commonly uses http://localhost:5173/.
 
